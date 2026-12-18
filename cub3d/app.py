@@ -1,9 +1,10 @@
+from time import perf_counter
+
 import pygame
 
 from cub3d.player import move_player, rotate_camera
 from cub3d.renderer import draw_frame, load_textures
 from cub3d.scene import Scene
-from time import perf_counter
 
 
 def run_game(scene: Scene) -> None:
@@ -90,7 +91,7 @@ def run_game(scene: Scene) -> None:
             fps = clock.get_fps()
             pygame.display.set_caption(
                 f"cub3D - Python | FPS: {fps:.1f} | Render: {render_ms:.2f} ms"
-    )
+            )
     fps_timer = 0.0
 
     pygame.quit()

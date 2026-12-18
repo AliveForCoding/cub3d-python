@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 import pygame
@@ -100,10 +99,7 @@ def test_draw_frame_renders_floor_and_ceiling(
     scene: Scene,
 ) -> None:
     textures = {
-        name: [
-            pygame.Surface((1, 64))
-            for _ in range(64)
-        ]
+        name: [pygame.Surface((1, 64)) for _ in range(64)]
         for name in ("NO", "SO", "WE", "EA")
     }
 
