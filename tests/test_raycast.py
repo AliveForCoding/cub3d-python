@@ -10,6 +10,7 @@ from cub3d.raycast import (
     is_wall,
     ray_direction,
     step_direction,
+    wall_facing,
 )
 
 
@@ -62,3 +63,45 @@ def test_cast_ray_right(scene_map: list[str]) -> None:
 def test_cast_ray_zero_direction(scene_map: list[str]) -> None:
     with pytest.raises(ValueError):
         cast_ray(scene_map, 2.5, 2.5, 0.0, 0.0)
+
+
+@pytest.mark.parametrize(
+    ("map_x", "map_y"),
+    [
+        (-1, 2),
+        (100, 2),
+        (2, -1),
+        (2, 100),
+    ],
+)
+def test_is_wall_out_of_bounds(
+    scene_map: list[str],
+    map_x: int,
+    map_y: int,
+) -> None:
+    assert is_wall(scene_map, map_x, map_y)
+
+
+def test_delta_distances_with_zero_x() -> None:
+    delta_x, delta_y = delta_distances(0.0, 2.0)
+
+    assert delta_x == float("inf")
+    assert delta_y == pytest.approx(0.5)
+
+
+@pytest.mark.parametrize(
+    ("side", "ray_x", "ray_y", "expected"),
+    [
+        (0, 1.0, 0.0, "EA"),
+        (0, -1.0, 0.0, "WE"),
+        (1, 0.0, 1.0, "SO"),
+        (1, 0.0, -1.0, "NO"),
+    ],
+)
+def test_wall_facing(
+    side: int,
+    ray_x: float,
+    ray_y: float,
+    expected: str,
+) -> None:
+    assert wall_facing(side, ray_x, ray_y) == expected
