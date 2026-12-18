@@ -1,3 +1,6 @@
+from dataclasses import dataclass
+
+
 def camera_x(screen_x: int, screen_width: int) -> float:
     """Calculate camera coordinate for a screen column."""
 
@@ -15,9 +18,6 @@ def ray_direction(
         direction[0] + plane[0] * cam_x,
         direction[1] + plane[1] * cam_x,
     )
-
-
-from dataclasses import dataclass
 
 
 @dataclass

@@ -1,0 +1,32 @@
+
+[project]
+name = "cub3d-python"
+version = "1.0.0"
+description = "3D Maze Renderer на Python с использованием Ray Casting"
+requires-python = ">=3.11"
+dependencies = [
+    "pygame-ce>=2.5.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0",
+    "mypy>=2.0",
+    "ruff>=0.17",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
